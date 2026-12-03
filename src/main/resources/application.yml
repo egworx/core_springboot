@@ -1,0 +1,41 @@
+spring:
+    profiles:
+        active: dev
+    application:
+        name: core_springboot
+    kafka:
+        bootstrap-servers: localhost:9092
+        consumer:
+            group-id: group_id
+            auto-offset-reset: earliest
+            key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+            value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        producer:
+            key-serializer: org.apache.kafka.common.serialization.StringSerializer
+            value-serializer: org.apache.kafka.common.serialization.StringSerializer
+    security:
+        enabled: true
+        jwt:
+            secret-key: ${JWT_SECRET_KEY:KU+p5E7u4tqb6lmZWyBS1mIA4leTUIS3ftgDl9Dg/Dk=}
+            expiration: 86400000
+#        user:
+#            name: admin
+#            password: admin
+#            roles: admin
+#        token-timeout: 7200
+#        allowed-roles:
+#            SUPERADMIN
+#            ADMIN
+#            MANAGER
+#            USER
+#            GUEST
+management:
+    endpoint:
+        health:
+            show-details: always
+        shutdown:
+            enabled: true
+    endpoints:
+        web:
+            exposure:
+                include: "*"
