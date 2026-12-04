@@ -65,12 +65,12 @@ public class SecurityConfig {
             )
             
             // Enable HTTP Basic authentication
-            .httpBasic(Customizer.withDefaults());
+            //.httpBasic(Customizer.withDefaults());
             
             // Enable built-in JWT validation
-            //.oauth2ResourceServer(oauth2 -> oauth2
-            //    .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())/*Customizer.withDefaults()*/)
-            //);
+            .oauth2ResourceServer(oauth2 -> oauth2
+                .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())/*Customizer.withDefaults()*/)
+            );
 
         return http.build();
     }
