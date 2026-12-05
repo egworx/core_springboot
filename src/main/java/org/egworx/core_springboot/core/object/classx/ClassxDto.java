@@ -10,6 +10,7 @@ import org.egworx.core_springboot.core.common.TestObject;
 
 /*
  * A proper DTO class:
+ * 
  * 1. Prevent subclassing. Declare the class final (or use a Java record, which is 
  *    implicitly final) so subclasses cannot override methods to expose mutable state.
  * 2. Lock down fields. Make all fields private and final.

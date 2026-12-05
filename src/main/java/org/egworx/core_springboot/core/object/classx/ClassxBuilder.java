@@ -2,6 +2,36 @@ package org.egworx.core_springboot.core.object.classx;
 
 import org.egworx.core_springboot.util.PrintJsonUtil;
 
+/* The Proper Builder Class:
+ * 
+ * The Builder design pattern in Java is a creational pattern that separates the construction 
+ * of a complex object from its representation, allowing you to construct objects step-by-step. 
+ * It is most commonly implemented in Java using a static nested builder class and fluent 
+ * method chaining to avoid messy, multi-parameter constructors.
+ * 
+ * Why Use the Builder Pattern?
+ * 1. Eliminates telescoping constructors. Instead of writing dozens of overloaded constructors 
+ *    for different combinations of optional fields, you provide a single, readable chain of 
+ *    methods.
+ * 2. Supports object immutability. Unlike standard JavaBeans (which rely on public setters), a 
+ *    builder lets you validate and set all values before instantiating an immutable target object.
+ * 3. Improves code readability. Named methods like .setEmail(...) make it obvious what each 
+ *    argument represents, preventing bugs caused by swapping parameters of the same type.
+ *    
+ * Where You Will See This in the Java Ecosystem? The Builder pattern is built directly into 
+ * standard Java libraries and popular frameworks:
+ * 1. Java 11+ HttpRequest.newBuilder(). The native Java HTTP client uses this exact approach to 
+ *    configure URIs, headers, and timeouts.
+ * 2. StringBuilder and StringBuffer. Both classes use .append() method chaining to construct 
+ *    strings efficiently in memory without creating intermediate objects.
+ * 3. Lombok's @Builder Annotation. Users on Reddit widely note that developers rarely write this 
+ *    boilerplate manually anymore. Adding @Builder from Project Lombok automatically generates the 
+ *    inner builder class at compile time.
+ * 4. SQL Query Builders and Schedulers. Frameworks like Hibernate (CriteriaBuilder) and Quartz 
+ *    Scheduler (JobBuilder and TriggerBuilder) rely on builders to assemble database queries and 
+ *    background tasks step-by-step.
+ */
+
 public class ClassxBuilder {
 	// Final fields ensure the constructed object is immutable
 	private final String firstName; // required
