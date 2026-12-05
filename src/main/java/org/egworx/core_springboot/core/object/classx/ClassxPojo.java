@@ -11,6 +11,7 @@ import org.egworx.core_springboot.core.common.TestObject;
 
 /* 
  * The Proper POJO:
+ * 
  * 1. The class should be public and ideally implement Serializable for data transfer
  * 2. All fields should be private.
  * 3. Always provide a public no-argument constructor (required by frameworks like 
