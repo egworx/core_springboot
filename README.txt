@@ -1,29 +1,30 @@
 *****************************************************
-**** core_springboot in Eclipse 2026-09 (4.41.0) ****
+**** core_springboot in Eclipse 2026-12 (4.42.0) ****
+****************** JDK: jdk-26.0.1 ******************
 *****************************************************
 
 
-=====================
-A. Spring Boot 4.1.0:
-=====================
+==================
+Spring Boot 4.1.0:
+==================
 
 01. Get Spring Boot Version:
 	Method A. Check the jar files under Maven Dependencies in the Package Explorer.
 	Method B. Check the pom.xml file.
 
 
-=======================
-B. JUnit Jupiter 6.0.3:
-=======================
+====================
+JUnit Jupiter 6.0.3:
+====================
 
 01. Get JUnit Version:
 	Method A. Check the jar files under Maven Dependencies in the Package Explorer.
 	Method B. Check the pom.xml file.
 
 
-=======================
-C. Hibernate/JPA 7.4.1:
-=======================
+====================
+Hibernate/JPA 7.4.1:
+====================
 
 01. Get Hibernate Version:
 	Method A. Check the jar files for hibernate-core under Maven Dependencies in the Package Explorer.
@@ -32,9 +33,79 @@ C. Hibernate/JPA 7.4.1:
 	For Hibernate 7.4.x.Final -> JPA (Jakarta Persistence) 4.0 / 3.2
 
 
-===================
-D. PostgreSQL 18.6:
-===================
+==========
+GIT 2.30.1
+==========
+01. Get list of modified files:
+	A. For all modified, staged, and untracked files grouped by state:
+		$ git status (git status -s for compact output)
+	B. Unstaged file paths only. Outputs just the paths of modified files you haven't staged yet:
+		$ git diff --name-only
+	C. Staged file paths only. Lists only the files added to the staging area (git add):
+		$ git diff --name-only --cached
+	D. All modified file paths (staged and unstaged). Compares your current working directory against your last commit:
+		$ git diff --name-only HEAD
+	E. Script-friendly list (including deleted files). Outputs tracked files that have been modified or deleted:
+		$ git ls-files -m
+	F. Last commit only. Prints just the filenames modified in your most recent commit:
+		$ git show --name-only --pretty=""
+	G. Between two commits or branches. Lists everything changed between two points in history:
+		$ git diff --name-only <commit-or-branch-1> <commit-or-branch-2>
+
+02. Stage changes from working directory into Git's staging area (the index):
+	A. Stage a specific file:
+		$ git add <filename>
+	B. Stage multiple specific files:
+		$ git add file1.txt file2.txt
+	C. Stage a specific folder:
+		$ git add src/
+	D. Stage all changes (new, modified, and deleted files) in the current directory:
+		$ git add .
+	E. Stage all changes across the entire repository regardless of which subfolder you are currently in:
+		$ git add -A (or git add --all)
+	F. Stage only tracked files (modified and deleted files while ignoring brand-new untracked files):
+		$ git add -u
+	G. Stage parts of a file interactively (review changes chunk by chunk and choose specific lines to stage):
+		$ git add -p
+	Note:
+		git add -A vs. git add .: Both stage all changes from the root directory. However, if you are inside a 
+		subfolder, git add -A still stages changes across the entire repository, while git add . only stages 
+		changes in your current folder and its subfolders.
+
+03. Unstage files:
+	A. Unstage a file:
+		$ git restore --staged <filename>
+	B. Unstage all files:
+		$ git restore --staged .
+
+04. Commit files (commits only save locally):
+	A. Commit a file:
+		$ git add path/to/file.txt (or git add file1.txt file2.txt ... for multiple files)
+		$ git commit -m "Update file.txt"
+	   Note: 
+	    If the file has been committed before, you can skip git add and commit it directly with 
+	    git commit path/to/file.txt -m "Update file.txt"
+	B. Commit all files:
+		$ git add -A
+		$ git commit -m "Describe all your changes"
+	Note:
+		Shortcut for modified files only: If you haven't created any brand-new (untracked) files, you can stage 
+	    and commit all changes to existing files in one line using git commit -am "Describe your changes"
+
+05. Push files (upload to a remote repository):
+	A. Push a file:
+		$ git add path/to/your-file.txt
+		$ git commit -m "Add your-file.txt"
+		$ git push origin main
+	B. Push all files:
+		$ git add -A
+		$ git commit -m "Update project files"
+		$ git push origin main
+
+
+================
+PostgreSQL 18.6:
+================
 
 01. Add To Path (MacOS):
 	$ echo 'export PATH="/Library/PostgreSQL/18/bin:$PATH"' >> ~/.zshrc
@@ -56,9 +127,9 @@ D. PostgreSQL 18.6:
 	$ pg_isready
 
 
-===============
-E. MySQL 5.7.26
-===============
+============
+MySQL 5.7.26
+============
 
 01. Add To Path (MacOS):
 	$ echo 'export PATH="/usr/local/mysql/bin:$PATH"' >> ~/.zshrc
@@ -81,9 +152,9 @@ E. MySQL 5.7.26
 	$ ps aux | grep mysqld
 
 
-===============
-F. Kafka 4.2.1:
-===============
+============
+Kafka 4.2.1:
+============
 
 01. Get Kafka Version:
 	$ ./kafka-topics.sh --version
@@ -130,17 +201,17 @@ F. Kafka 4.2.1:
 	$ ./kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group my-group
 
 
-========================
-G. SPRING SECURITY 7.1.0
-========================
+=====================
+SPRING SECURITY 7.1.0
+=====================
 
 01. Get version:
 	Check the dependencies such as spring-security-config-<VERSION>.jar, spring-security-core-<VERSION>.jar, or 
 	spring-security-web-<VERSION>.jar.
 
-==============================
-H. List of Actuator Endpoints:
-==============================
+===========================
+List of Actuator Endpoints:
+===========================
 
 01. Monitoring & Performance:
 	http://localhost:8080/actuator/health:

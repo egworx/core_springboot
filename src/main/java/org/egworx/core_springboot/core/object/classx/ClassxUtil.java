@@ -13,7 +13,9 @@ import java.util.Objects;
  *    This stops developers from using the new keyword to instantiate an object of 
  *    your utility class. For extra safety, throw an UnsupportedOperationException 
  *    inside it to prevent accidental initialization via Java Reflection.
- * 3. Never use abstract as a shortcut: While making a class abstract stops 
+ * 3. Make constants public, static, and final.
+ * 4. Methods must be public, static, stateless, and thread-safe.
+ * 5. Never use abstract as a shortcut: While making a class abstract stops 
  *    instantiation, it actually signals to developers that the class should be 
  *    inherited or extended, creating architectural confusion. Stick to 
  *    final + private constructor.
@@ -40,11 +42,18 @@ import java.util.Objects;
  *    or Jackson (for JSON parsing).
  */
 
+// 1. Make class final so it cannot be subclassed
 public final class ClassxUtil {
-	// 1. Private constructor prevents instantiation, even via reflection
+	// 2. Make constructor private to prevent instantiation. Raise an error if reflection tries to break it
     private ClassxUtil() {
-        throw new AssertionError("Utility class cannot be instantiated.");
+        //throw new AssertionError("This is a utility class and cannot be instantiated.");
+        throw new UnsupportedOperationException("This is a utility class and cannot be instantiated.");
     }
+    
+    // 3. Make constants public, static, and final
+    public static final int MAX_USERNAME_LENGTH = 50;
+    
+    // 4. Methods must be public, static, stateless, and thread-safe
 
     /**
      * Repeats a string a specified number of times with a delimiter.

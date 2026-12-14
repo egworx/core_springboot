@@ -83,11 +83,13 @@ public class ClassxBuilder {
         // Fluent setter methods return 'this' for method chaining
         public Builder age(int age) {
             this.age = age;
+            
             return this;
         }
 
         public Builder email(String email) {
             this.email = email;
+            
             return this;
         }
 
