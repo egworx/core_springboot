@@ -25,7 +25,7 @@ public class CoreSpringbootApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(CoreSpringbootApplication.class, args);
 		
-		// TEST BEAN LIFECYCLE
+		// TEST BEAN LIFECYCLE (README-BEANLIFECYCLE.txt)
 		//ConfigurableApplicationContext context = SpringApplication.run(CoreSpringbootApplication.class, args);
 		
 		//LifecycleBean bean = context.getBean(LifecycleBean.class);
