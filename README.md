@@ -4,13 +4,6 @@
 
 **A skeleton Spring Boot project used as a testbed that showcases various Core Spring Boot concepts as well as common caveats, pitfalls, and their solutions. It is always in progress.**
 
-[![Build Status](https://shields.io)](https://github.com)
-[![License: MIT](https://shields.io)](https://opensource.org)
-[![Version](https://shields.io)](https://github.com)
-[![PRs Welcome](https://shields.io)](http://makeapullrequest.com)
-
-[Live Demo](https://your-demo-link.com) · [Report Bug](https://github.com) · [Request Feature](https://github.com)
-
 </div>
 
 ### 📖 TABLE OF CONTENTS
