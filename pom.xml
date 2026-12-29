@@ -40,7 +40,7 @@
 			<scope>test</scope>
 		</dependency>
 		
-		<!-- Core Spring Security Starter -->
+		<!-- Core Spring Security -->
 	    <dependency>
 	        <groupId>org.springframework.boot</groupId>
 	        <artifactId>spring-boot-starter-security</artifactId>
@@ -54,14 +54,7 @@
 	        <groupId>org.springframework.boot</groupId>
 	        <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
 	    </dependency>
-	    
 	    <!-- JWT Dependencies -->
-	    <!-- Optional: For built-in JWT / OAuth2 token validation -->
-		<dependency>
-		    <groupId>org.springframework.boot</groupId>
-		    <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
-		</dependency>
-		<!-- For more manual control -->
 	    <!--dependency>
 	        <groupId>io.jsonwebtoken</groupId>
 	        <artifactId>jjwt-api</artifactId>
@@ -131,8 +124,15 @@
 		<!-- Jackson -->
 		<dependency>
     		<groupId>com.fasterxml.jackson.core</groupId>
-    	<artifactId>jackson-databind</artifactId>
-</dependency>
+    		<artifactId>jackson-databind</artifactId>
+		</dependency>
+		
+		<!-- Swagger UI -->
+		<dependency>
+		    <groupId>org.springdoc</groupId>
+		    <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+		    <version>3.2.1</version>
+		</dependency>
 	</dependencies>
 
 	<build>

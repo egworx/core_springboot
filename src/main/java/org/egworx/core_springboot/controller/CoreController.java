@@ -40,7 +40,7 @@ public class CoreController {
 	
 	@GetMapping("/public/operation/search")
     public ResponseEntity<List<CoreCorexResponse>> searchCoreItems() {		
-		ResponseEntity.status(HttpStatus.OK).body(coreService.getCoreCorexInfo());
+		//ResponseEntity.status(HttpStatus.OK).body(coreService.getCoreCorexInfo());
 		return ResponseEntity.ok(coreService.getCoreCorexInfo());
     }
 	
@@ -101,7 +101,7 @@ public class CoreController {
 	}
 	
 	/* 
-	 * Async operations.
+	 * Async operation.
 	 */
 	@GetMapping("/operation/file")
 	//public CompletableFuture<ResponseEntity<String>> getFile() {

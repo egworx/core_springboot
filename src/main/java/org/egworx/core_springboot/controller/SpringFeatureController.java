@@ -67,7 +67,7 @@ public class SpringFeatureController {
 	}
 	
 	/* 
-	 * Testing the scoped bean injection problem (README-SBIP.txt).
+	 * Testing the scoped bean injection problem.
 	 */
 	@GetMapping("/test/sbip")
 	public ResponseEntity<String> getSbip() {

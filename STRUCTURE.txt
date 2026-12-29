@@ -4,28 +4,32 @@
 *****************************************************
 
 
-==================
-Spring Boot 4.1.0:
-==================
-
+=================
+Spring Boot 4.1.0
+=================
 01. Get Spring Boot Version:
 	Method A. Check the jar files under Maven Dependencies in the Package Explorer.
 	Method B. Check the pom.xml file.
 
 
-====================
-JUnit Jupiter 6.0.3:
-====================
+================
+Swagger UI 3.2.1
+================
+01. URL:
+    http://localhost:8080/swagger-ui/index.html
 
+
+===================
+JUnit Jupiter 6.0.3
+===================
 01. Get JUnit Version:
 	Method A. Check the jar files under Maven Dependencies in the Package Explorer.
 	Method B. Check the pom.xml file.
 
 
-====================
-Hibernate/JPA 7.4.1:
-====================
-
+===================
+Hibernate/JPA 7.4.1
+===================
 01. Get Hibernate Version:
 	Method A. Check the jar files for hibernate-core under Maven Dependencies in the Package Explorer.
 
@@ -34,7 +38,7 @@ Hibernate/JPA 7.4.1:
 
 
 ==========
-GIT 2.30.1
+Git 2.30.1
 ==========
 01. Get list of modified files:
 	A. For all modified, staged, and untracked files grouped by state:
@@ -103,10 +107,9 @@ GIT 2.30.1
 		$ git push origin main
 
 
-================
-PostgreSQL 18.6:
-================
-
+===============
+PostgreSQL 18.6
+===============
 01. Add To Path (MacOS):
 	$ echo 'export PATH="/Library/PostgreSQL/18/bin:$PATH"' >> ~/.zshrc
 	$ source ~/.zshrc
@@ -130,7 +133,6 @@ PostgreSQL 18.6:
 ============
 MySQL 5.7.26
 ============
-
 01. Add To Path (MacOS):
 	$ echo 'export PATH="/usr/local/mysql/bin:$PATH"' >> ~/.zshrc
 	$ source ~/.zshrc
@@ -152,10 +154,9 @@ MySQL 5.7.26
 	$ ps aux | grep mysqld
 
 
-============
-Kafka 4.2.1:
-============
-
+===========
+Kafka 4.2.1
+===========
 01. Get Kafka Version:
 	$ ./kafka-topics.sh --version
 
@@ -202,17 +203,16 @@ Kafka 4.2.1:
 
 
 =====================
-SPRING SECURITY 7.1.0
+Spring Security 7.1.0
 =====================
-
 01. Get version:
 	Check the dependencies such as spring-security-config-<VERSION>.jar, spring-security-core-<VERSION>.jar, or 
 	spring-security-web-<VERSION>.jar.
 
-===========================
-List of Actuator Endpoints:
-===========================
 
+==========================
+List of Actuator Endpoints
+==========================
 01. Monitoring & Performance:
 	http://localhost:8080/actuator/health:
 		Shows basic or detailed application health information, including database status, disk space, and custom health indicators.

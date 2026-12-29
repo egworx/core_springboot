@@ -38,6 +38,13 @@ public class SecurityConfig {
 	@Value("${spring.security.jwt.secret-key}")
     private String jwtSecret;
 	
+	private static final String[] SWAGGER_WHITELIST = {
+            "/swagger-ui/**",
+            "/v3/api-docs/**",
+            "/swagger-resources/**",
+            "/swagger-ui.html"
+    };
+	
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
@@ -46,6 +53,9 @@ public class SecurityConfig {
             
             // Configure endpoint authorization rules
             .authorizeHttpRequests(auth -> auth
+        		// Allow Swagger without login
+            	.requestMatchers(SWAGGER_WHITELIST).permitAll()
+            	
             	// CoreController endpoints
                 .requestMatchers("/core/v1/auth/**", "/core/v1/public/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/core/v1/operation/**").hasAnyRole("USER", "ADMIN")
