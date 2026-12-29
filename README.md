@@ -15,24 +15,24 @@
 
 ### 📖 TABLE OF CONTENTS
 
-- [About the Project](#-about-the-project)
-  - [Key Features](#-key-features)
-  - [Built With](#-built-with)
-- [Getting Started](#-getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-- [Usage](#-usage)
-- [Configuration](#-configuration)
-- [API Reference](#-api-reference)
-- [Roadmap](#-roadmap)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Acknowledgments](#-acknowledgments)
+- [About the Project](#about-the-project)
+    - [Key Features](#key-features)
+    - [Built With](#built-with)
+- [Key Concepts Demonstrated](#key-concepts-demonstrated)
+    - [Spring Boot Exception Handling](#spring-boot-exception-handling)
+    - [Spring Boot Properties](#spring-boot-properties)
+    - [Spring Boot Validation](#spring-boot-validation)
+    - [Spring Security](#spring-security)
+    - [Web Configuration](#web-configuration)
+    - [Spring Boot Asynchronous Execution](#spring-boot-asynchronous-execution)
+    - [Spring Boot Custom Bean](#spring-boot-custom-bean)
+    - [The Scoped Bean Injection Problem](#the-scoped-bean-injection-problem)
+    - [The Bean Lifecycle](#the-bean-lifecycle)
+- [API Reference](#api-reference)
+- [License](#license)
 
 ### 💡 ABOUT THE PROJECT
-![Product Screenshot](https://placeholder.com)
-
-Provide a detailed overview of your project. Explain the problem it solves, who the target audience is, and what inspired you to build it. Keep it clear and engaging.
+A skeleton Spring Boot project used as a testbed that showcases various Core Spring Boot concepts as well as common caveats, pitfalls, and their solutions. It is always in progress.
 
 #### ✨ Key Features
 - **01:** jdk-26.0.1
@@ -240,74 +240,6 @@ It is demonstrated with the following files:
 * **/core_springboot/src/main/java/org/egworx/core_springboot/CoreSpringbootApplication.java:**  
     Explicitly get the ConfigurableApplicationContext and close it after all operations are complete (context.close()).
 
-### PREREQUISITES
-
-Ensure you have the following installed on your local machine:
-* **Node.js** (v18.0.0 or higher)
-  ```bash
-  node -v
-  ```
-* **npm** or **yarn**
-  ```bash
-  npm install npm@latest -g
-  ```
-
-### INSTALLATION
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com
-   cd repo
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Set up environment variables**
-   Copy the example environment file and update the values:
-   ```bash
-   cp .env.example .env
-   ```
-
-4. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
----
-
-### 💻 USAGE
-
-Provide practical examples of how to use your project. Include code snippets, CLI commands, or screenshots of the UI in action.
-
-```javascript
-import { initializeProject } from 'project-name';
-
-const app = initializeProject({
-  apiKey: process.env.API_KEY,
-  debug: true,
-});
-
-app.run();
-```
-
-*For more detailed examples, please refer to the [Documentation](https://link-to-your-docs.com).*
-
----
-
-### ⚙️ CONFIGURATION
-
-The application can be configured using the following environment variables in your `.env` file:
-
-| Variable | Description | Default | Required |
-| :--- | :--- | :--- | :--- |
-| `PORT` | The port the server will run on | `3000` | No |
-| `DATABASE_URL` | Connection string for your database | `None` | **Yes** |
-| `API_KEY` | Secret key for external service | `None` | **Yes** |
-| `LOG_LEVEL` | Logging verbosity (`info`, `debug`, `error`) | `info` | No |
-
 ---
 
 ### 📡 API REFERENCE
@@ -469,14 +401,6 @@ GET /spring-feature/v1/test/sbip
 
 ---
 
-## 📄 License
+## 📄 LICENSE
 
-Distributed under the **MIT License**. See `LICENSE` for more information.
-
----
-
-## 🙏 Acknowledgments
-
-* [Shields.io](https://shields.io) for the README badges
-* [Choose an Open Source License](https://choosealicense.com)
-* [Contributor Covenant](https://contributor-covenant.org)
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for more information.
