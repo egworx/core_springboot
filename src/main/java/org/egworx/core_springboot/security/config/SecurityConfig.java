@@ -56,6 +56,9 @@ public class SecurityConfig {
         		// Allow Swagger without login
             	.requestMatchers(SWAGGER_WHITELIST).permitAll()
             	
+            	// Allow Kafka related requests
+            	.requestMatchers("/kafka/**").permitAll()
+            	
             	// CoreController endpoints
                 .requestMatchers("/core/v1/auth/**", "/core/v1/public/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/core/v1/operation/**").hasAnyRole("USER", "ADMIN")

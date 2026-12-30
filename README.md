@@ -21,6 +21,9 @@
     - [Spring Boot Custom Bean](#spring-boot-custom-bean)
     - [The Scoped Bean Injection Problem](#the-scoped-bean-injection-problem)
     - [The Bean Lifecycle](#the-bean-lifecycle)
+    - [Using RestClient To Consume Secured And Unsecured Endpoints](#using-restclient-to-consume-secured-and-unsecured-endpoints)
+    - [Spring Data JPA](#spring-data-jpa)
+    - [Integrating Kafka](#integrating-kafka)
 - [API Reference](#api-reference)
 - [License](#license)
 
@@ -32,7 +35,7 @@ A skeleton Spring Boot project used as a testbed that showcases various Core Spr
 - **02:** Spring Boot 4.1.0
 - **03:** Swagger UI 3.2.1
 - **04:** JUnit Jupiter 6.0.3
-- **05:** Hibernate/JPA 7.4.1
+- **05:** Spring Data JPA 7.4.1
 - **06:** Git 2.30.1
 - **07:** PostgreSQL 18.6
 - **08:** MySQL 5.7.26
@@ -159,7 +162,7 @@ It is demonstrated with the following files:
     because by default, Spring uses a basic SimpleAsyncTaskExecutor which doesn't reuse threads efficiently.
 
 * **/core_springboot/src/main/java/org/egworx/core_springboot/controller/CoreController.java:**  
-    The endpoint /operation/file tests this for reading a large 1.6MB and displaying it in the browser.
+    The endpoint /operation/file tests this by reading a large 1.6MB and displaying it in the browser and the endpoint /public/operation/notification/{type} tests this by sending dummy notifications.
 
 
 #### 🛠 Spring Boot Custom Bean
@@ -232,6 +235,52 @@ It is demonstrated with the following files:
     
 * **/core_springboot/src/main/java/org/egworx/core_springboot/CoreSpringbootApplication.java:**  
     Explicitly get the ConfigurableApplicationContext and close it after all operations are complete (context.close()).
+
+#### 🛠 Using RestClient To Consume Secured And Unsecured Endpoints
+It is demonstrated with the following files:
+* **/core_springboot/src/main/java/org/egworx/core_springboot/client/ApiClient.java:**
+    This demonstrates how to programmatically consume both secured and unsecured REST endpoints.
+
+#### 🛠 Spring Data JPA
+It shows how to create our own repository interfaces that extend the JpaRepository and our own custom repositories. It also demonstrates all the different ways to create queries. MySQL 5.7.26 is used.
+
+It is demonstrated with the following files:
+* **/core_springboot/src/main/java/org/egworx/core_springboot/repository/CoreRepository.java:**
+    It demonstrates how to compose queries using positional parameters (?1), using named parameters (:status) with @Param, and using a native query.
+
+* **/core_springboot/src/main/java/org/egworx/core_springboot/repository/CustomCoreRepository.java:**
+    With its implementation class (CustomCoreRepositoryImpl.java) it uses Dynamic Criteria with EntityManager to construct queries.
+
+* **/core_springboot/src/main/java/org/egworx/core_springboot/repository/CoreCorexRepository.java:**
+    It demonstrates how to create queries that join different tables.
+
+* **/core_springboot/src/main/java/org/egworx/core_springboot/repository/CoreCorexResponse.java:**
+    This is where the information from joined tables is held, such as the join query in CoreCorexRepository.java.
+
+* **/core_springboot/src/main/java/org/egworx/core_springboot/model/Core.java:**
+    This is one of the main entities used for the queries.
+
+* **/core_springboot/src/main/java/org/egworx/core_springboot/model/Corex.java:**
+    This is one of the main entities used for the queries.
+
+#### 🛠 Integrating Kafka
+Kafka 4.2.1 has already been installed on this machine, so KRaft must be already running. It demonstrates basic consumer, producer, and configuration implementations.
+
+It is demonstrated with the following files:
+* **/core_springboot/src/main/java/org/egworx/core_springboot/kafka/config/KafkaProducerConfig.java:**
+    This is where basic producer configuration is implemented.
+
+* **/core_springboot/src/main/java/org/egworx/core_springboot/kafka/config/KafkaConsumerConfig.java:**
+    This is where basic consumer configuration is implemented.
+
+* **/core_springboot/src/main/java/org/egworx/core_springboot/kafka/service/KafkaProducerService.java:**
+    A basic implementation of a producer service.
+
+* **/core_springboot/src/main/java/org/egworx/core_springboot/kafka/service/KafkaConsumerService.java:**
+    A basic implementation of a @KafkaListener consumer service.
+
+* **/core_springboot/src/main/java/org/egworx/core_springboot/kafka/controller/KafkaController.java:**
+    This controller demonstrates publish and consume messages.
 
 ---
 
