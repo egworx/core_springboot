@@ -43,10 +43,8 @@ A skeleton Spring Boot project used as a testbed that showcases various Core Spr
 - **10:** Spring Security 7.1.0
 
 #### 🛠 Built With
-* [React](https://reactjs.org)
-* [Node.js](https://nodejs.org)
-* [PostgreSQL](https://postgresql.org)
-* [Docker](https://docker.com)
+* [jdk-26.0.1](https://www.oracle.com/java/technologies/javase/jdk26-archive-downloads.html)
+* [Maven](https://maven.apache.org/download.cgi)
 
 ---
 
